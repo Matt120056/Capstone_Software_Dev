@@ -1,0 +1,13 @@
+## .NET build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+## Runtime files created by the app
+**/exports/
+*.tmp
+*.corrupt-*.json
+.DS_Store
