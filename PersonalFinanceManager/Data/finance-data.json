@@ -1,4 +1,187 @@
 {
-  "Transactions": [],
-  "Budgets": {}
+  "Version": 1,
+  "Transactions": [
+    {
+      "TransactionId": 1,
+      "Date": "2026-11-01T00:00:00",
+      "Type": "Income",
+      "Category": "Salary",
+      "Amount": 2800,
+      "Description": "Monthly salary"
+    },
+    {
+      "TransactionId": 2,
+      "Date": "2026-11-02T00:00:00",
+      "Type": "Expense",
+      "Category": "Housing",
+      "Amount": 950,
+      "Description": "Monthly rent"
+    },
+    {
+      "TransactionId": 3,
+      "Date": "2026-11-03T00:00:00",
+      "Type": "Expense",
+      "Category": "Groceries",
+      "Amount": 125,
+      "Description": "Weekly groceries"
+    },
+    {
+      "TransactionId": 4,
+      "Date": "2026-11-04T00:00:00",
+      "Type": "Expense",
+      "Category": "Transportation",
+      "Amount": 65,
+      "Description": "Fuel"
+    },
+    {
+      "TransactionId": 5,
+      "Date": "2026-11-05T00:00:00",
+      "Type": "Expense",
+      "Category": "Entertainment",
+      "Amount": 45,
+      "Description": "Movie night"
+    },
+    {
+      "TransactionId": 6,
+      "Date": "2026-11-06T00:00:00",
+      "Type": "Expense",
+      "Category": "Utilities",
+      "Amount": 110,
+      "Description": "Electricity bill"
+    },
+    {
+      "TransactionId": 7,
+      "Date": "2026-11-07T00:00:00",
+      "Type": "Income",
+      "Category": "Other",
+      "Amount": 150,
+      "Description": "Freelance work"
+    },
+    {
+      "TransactionId": 8,
+      "Date": "2026-11-08T00:00:00",
+      "Type": "Expense",
+      "Category": "Groceries",
+      "Amount": 80,
+      "Description": "Food shopping"
+    },
+    {
+      "TransactionId": 9,
+      "Date": "2026-11-09T00:00:00",
+      "Type": "Expense",
+      "Category": "Healthcare",
+      "Amount": 35,
+      "Description": "Pharmacy"
+    },
+    {
+      "TransactionId": 10,
+      "Date": "2026-11-10T00:00:00",
+      "Type": "Expense",
+      "Category": "Transportation",
+      "Amount": 55,
+      "Description": "Gas"
+    },
+    {
+      "TransactionId": 11,
+      "Date": "2026-11-11T00:00:00",
+      "Type": "Expense",
+      "Category": "Entertainment",
+      "Amount": 75,
+      "Description": "Concert tickets"
+    },
+    {
+      "TransactionId": 12,
+      "Date": "2026-11-12T00:00:00",
+      "Type": "Expense",
+      "Category": "Groceries",
+      "Amount": 95,
+      "Description": "Weekly groceries"
+    },
+    {
+      "TransactionId": 13,
+      "Date": "2026-11-13T00:00:00",
+      "Type": "Expense",
+      "Category": "Utilities",
+      "Amount": 60,
+      "Description": "Internet bill"
+    },
+    {
+      "TransactionId": 14,
+      "Date": "2026-11-14T00:00:00",
+      "Type": "Expense",
+      "Category": "Other",
+      "Amount": 40,
+      "Description": "Household supplies"
+    },
+    {
+      "TransactionId": 15,
+      "Date": "2026-11-15T00:00:00",
+      "Type": "Income",
+      "Category": "Other",
+      "Amount": 100,
+      "Description": "Gift received"
+    },
+    {
+      "TransactionId": 16,
+      "Date": "2026-10-01T00:00:00",
+      "Type": "Income",
+      "Category": "Salary",
+      "Amount": 2800,
+      "Description": "Monthly salary"
+    },
+    {
+      "TransactionId": 17,
+      "Date": "2026-10-02T00:00:00",
+      "Type": "Expense",
+      "Category": "Housing",
+      "Amount": 950,
+      "Description": "Monthly rent"
+    },
+    {
+      "TransactionId": 18,
+      "Date": "2026-10-15T00:00:00",
+      "Type": "Expense",
+      "Category": "Groceries",
+      "Amount": 210.45,
+      "Description": "Bulk grocery run"
+    },
+    {
+      "TransactionId": 19,
+      "Date": "2026-12-01T00:00:00",
+      "Type": "Income",
+      "Category": "Salary",
+      "Amount": 2800,
+      "Description": "Monthly salary"
+    },
+    {
+      "TransactionId": 20,
+      "Date": "2026-12-02T00:00:00",
+      "Type": "Expense",
+      "Category": "Housing",
+      "Amount": 950,
+      "Description": "Monthly rent"
+    }
+  ],
+  "Budgets": [
+    {
+      "Category": "Groceries",
+      "MonthlyLimit": 250
+    },
+    {
+      "Category": "Entertainment",
+      "MonthlyLimit": 125
+    },
+    {
+      "Category": "Transportation",
+      "MonthlyLimit": 150
+    },
+    {
+      "Category": "Utilities",
+      "MonthlyLimit": 200
+    },
+    {
+      "Category": "Housing",
+      "MonthlyLimit": 1000
+    }
+  ]
 }
