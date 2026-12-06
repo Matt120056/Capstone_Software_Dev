@@ -1,0 +1,720 @@
+Personal Finance Manager - all records are synthetic sample data.
+Loaded data from /tmp/demo/Data/finance-data.json. (20 transactions, 5 budgets)
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+20 transactions | 5 budgets
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 2
+
+
+==========================================
+ LIST TRANSACTIONS
+==========================================
+Sort by: 1) Date (oldest first)  2) Date (newest first)  3) Amount (low-high)  4) Amount (high-low)
+Choice [1]: 4
+  ID | Date       | Type    | Category       |       Amount | Description
+------------------------------------------------------------------------------------
+   1 | 2026-11-01 | Income  | Salary         |    $2,800.00 | Monthly salary
+  16 | 2026-10-01 | Income  | Salary         |    $2,800.00 | Monthly salary
+  19 | 2026-12-01 | Income  | Salary         |    $2,800.00 | Monthly salary
+   2 | 2026-11-02 | Expense | Housing        |      $950.00 | Monthly rent
+  17 | 2026-10-02 | Expense | Housing        |      $950.00 | Monthly rent
+  20 | 2026-12-02 | Expense | Housing        |      $950.00 | Monthly rent
+  18 | 2026-10-15 | Expense | Groceries      |      $210.45 | Bulk grocery run
+   7 | 2026-11-07 | Income  | Other          |      $150.00 | Freelance work
+   3 | 2026-11-03 | Expense | Groceries      |      $125.00 | Weekly groceries
+   6 | 2026-11-06 | Expense | Utilities      |      $110.00 | Electricity bill
+  15 | 2026-11-15 | Income  | Other          |      $100.00 | Gift received
+  12 | 2026-11-12 | Expense | Groceries      |       $95.00 | Weekly groceries
+   8 | 2026-11-08 | Expense | Groceries      |       $80.00 | Food shopping
+  11 | 2026-11-11 | Expense | Entertainment  |       $75.00 | Concert tickets
+   4 | 2026-11-04 | Expense | Transportation |       $65.00 | Fuel
+  13 | 2026-11-13 | Expense | Utilities      |       $60.00 | Internet bill
+  10 | 2026-11-10 | Expense | Transportation |       $55.00 | Gas
+   5 | 2026-11-05 | Expense | Entertainment  |       $45.00 | Movie night
+  14 | 2026-11-14 | Expense | Other          |       $40.00 | Household supplies
+   9 | 2026-11-09 | Expense | Healthcare     |       $35.00 | Pharmacy
+(20 transactions)
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+20 transactions | 5 budgets
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 3
+
+
+==========================================
+ SEARCH / FILTER
+==========================================
+Fill in any criteria (press Enter to skip a criterion).
+Description contains: 
+Category: groceries
+Type (Income/Expense): expense
+From date (yyyy-MM-dd): 2026-11-01
+To date (yyyy-MM-dd): 2026-11-30
+  ID | Date       | Type    | Category       |       Amount | Description
+------------------------------------------------------------------------------------
+   3 | 2026-11-03 | Expense | Groceries      |      $125.00 | Weekly groceries
+   8 | 2026-11-08 | Expense | Groceries      |       $80.00 | Food shopping
+  12 | 2026-11-12 | Expense | Groceries      |       $95.00 | Weekly groceries
+(3 transactions)
+Matches: 3 | Income $0.00 | Expenses $300.00 | Net -$300.00
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+20 transactions | 5 budgets
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 1
+
+
+==========================================
+ ADD TRANSACTION
+==========================================
+(Press Enter on an empty field to cancel.)
+Transaction ID [21]: 
+Date (yyyy-MM-dd): 2026-11-25
+Type (Income/Expense): 1
+Error: Type must be Income or Expense (I/E).
+Type (Income/Expense): Expense
+Category (Housing, Groceries, Transportation, Entertainment, Utilities, Healthcare, Other): Pizza
+Error: [BR4] Unsupported category 'Pizza'. Supported: Housing, Groceries, Transportation, Entertainment, Utilities, Healthcare, Other, Salary.
+Category (Housing, Groceries, Transportation, Entertainment, Utilities, Healthcare, Other): Groceries
+Amount: -5
+Error: [BR1] Amount must be greater than zero.
+Amount: 0
+Error: [BR1] Amount must be greater than zero.
+Amount: abc
+Error: Please enter a number such as 45.50.
+Amount: 62.40
+Description: Holiday baking supplies
+Transaction added:
+  ID | Date       | Type    | Category       |       Amount | Description
+------------------------------------------------------------------------------------
+  21 | 2026-11-25 | Expense | Groceries      |       $62.40 | Holiday baking supplies
+(1 transaction)
+ALERT: Groceries is over budget for 2026-11: $362.40 of $250.00 (145.0%).
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 1
+
+
+==========================================
+ ADD TRANSACTION
+==========================================
+(Press Enter on an empty field to cancel.)
+Transaction ID [22]: 3
+Error: [BR2] Transaction ID 3 already exists.
+Transaction ID [22]: 21
+Error: [BR2] Transaction ID 21 already exists.
+Transaction ID [22]: 
+Date (yyyy-MM-dd): 2026-02-30
+Error: Please enter a real date in yyyy-MM-dd format (e.g. 2026-11-30).
+Date (yyyy-MM-dd): 2027-01-15
+Error: [BR3] Date cannot be in the future (today is 2026-12-06).
+Date (yyyy-MM-dd): 
+Cancelled.
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 4
+
+
+==========================================
+ EDIT TRANSACTION
+==========================================
+Transaction ID to edit: 5
+  ID | Date       | Type    | Category       |       Amount | Description
+------------------------------------------------------------------------------------
+   5 | 2026-11-05 | Expense | Entertainment  |       $45.00 | Movie night
+(1 transaction)
+Press Enter to keep the current value shown in [brackets].
+Date [2026-11-05]: 
+Type [Expense]: 
+Category (Housing, Groceries, Transportation, Entertainment, Utilities, Healthcare, Other) [Entertainment]: 
+Amount [45.00]: 60.25
+Description [Movie night]: Movie + snacks
+Transaction updated:
+  ID | Date       | Type    | Category       |       Amount | Description
+------------------------------------------------------------------------------------
+   5 | 2026-11-05 | Expense | Entertainment  |       $60.25 | Movie + snacks
+(1 transaction)
+ALERT: Entertainment is over budget for 2026-11: $135.25 of $125.00 (108.2%).
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 4
+
+
+==========================================
+ EDIT TRANSACTION
+==========================================
+Transaction ID to edit: 3
+  ID | Date       | Type    | Category       |       Amount | Description
+------------------------------------------------------------------------------------
+   3 | 2026-11-03 | Expense | Groceries      |      $125.00 | Weekly groceries
+(1 transaction)
+Press Enter to keep the current value shown in [brackets].
+Date [2026-11-03]: 
+Type [Expense]: Income
+'Groceries' is not allowed for Income; please choose a new category.
+Category (Salary, Other): 
+Category (Salary, Other): Other
+Amount [125.00]: 
+Description [Weekly groceries]: Grocery store refund
+Transaction updated:
+  ID | Date       | Type    | Category       |       Amount | Description
+------------------------------------------------------------------------------------
+   3 | 2026-11-03 | Income  | Other          |      $125.00 | Grocery store refund
+(1 transaction)
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 5
+
+
+==========================================
+ DELETE TRANSACTION
+==========================================
+Transaction ID to delete: 14
+  ID | Date       | Type    | Category       |       Amount | Description
+------------------------------------------------------------------------------------
+  14 | 2026-11-14 | Expense | Other          |       $40.00 | Household supplies
+(1 transaction)
+Delete this transaction? (y/n): y
+Transaction 14 deleted. (Use option 6 to undo.)
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+20 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 6
+
+Restored:
+  ID | Date       | Type    | Category       |       Amount | Description
+------------------------------------------------------------------------------------
+  14 | 2026-11-14 | Expense | Other          |       $40.00 | Household supplies
+(1 transaction)
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 7
+
+
+==========================================
+ BUDGETS
+==========================================
+ 1. View budget vs actual for a month
+ 2. Set / update a category budget
+ 3. Remove a category budget
+ 0. Back
+Select an option: 1
+
+Months with data: 2026-12, 2026-11, 2026-10
+Month (yyyy-MM) [2026-12]: 2026-11
+
+Budget vs actual for 2026-11
+Category             Budget        Spent    Remaining    Used  Status
+------------------------------------------------------------------------
+Entertainment       $125.00      $135.25      -$10.25  108.2%  OVER BUDGET
+Groceries           $250.00      $237.40       $12.60   95.0%  Near limit
+Housing           $1,000.00      $950.00       $50.00   95.0%  Near limit
+Utilities           $200.00      $170.00       $30.00   85.0%  OK
+Transportation      $150.00      $120.00       $30.00   80.0%  OK
+
+1 category is over budget!
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 7
+
+
+==========================================
+ BUDGETS
+==========================================
+ 1. View budget vs actual for a month
+ 2. Set / update a category budget
+ 3. Remove a category budget
+ 0. Back
+Select an option: 2
+
+Expense categories: Housing, Groceries, Transportation, Entertainment, Utilities, Healthcare, Other
+Category: Salary
+Error: [BR6] Budgets can only be set for expense categories: Housing, Groceries, Transportation, Entertainment, Utilities, Healthcare, Other.
+Category: Entertainment
+Monthly limit [125.00]: 0
+Error: [BR6] Budget limit must be greater than zero.
+Monthly limit [125.00]: 150
+Budget for Entertainment set to $150.00 per month.
+
+Budget vs actual for 2026-12
+Category             Budget        Spent    Remaining    Used  Status
+------------------------------------------------------------------------
+Housing           $1,000.00      $950.00       $50.00   95.0%  Near limit
+Entertainment       $150.00        $0.00      $150.00    0.0%  OK
+Groceries           $250.00        $0.00      $250.00    0.0%  OK
+Transportation      $150.00        $0.00      $150.00    0.0%  OK
+Utilities           $200.00        $0.00      $200.00    0.0%  OK
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 8
+
+
+==========================================
+ FINANCIAL SUMMARY
+==========================================
+Month (yyyy-MM, Enter for all time): 2026-11
+
+Period: 2026-11
+------------------------------------------
+Transactions     : 16
+Total income     :    $3,175.00
+Total expenses   :    $1,687.65
+Net balance      :    $1,487.35
+Average expense  :      $140.64
+Largest expense  :      $950.00  (Monthly rent, #2)
+------------------------------------------
+
+Expenses by category (LINQ GroupBy):
+  Housing          1 item(s)      $950.00   56.3%
+  Groceries        3 item(s)      $237.40   14.1%
+  Utilities        2 item(s)      $170.00   10.1%
+  Entertainment    2 item(s)      $135.25    8.0%
+  Transportation   2 item(s)      $120.00    7.1%
+  Other            1 item(s)       $40.00    2.4%
+  Healthcare       1 item(s)       $35.00    2.1%
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 8
+
+
+==========================================
+ FINANCIAL SUMMARY
+==========================================
+Month (yyyy-MM, Enter for all time): 
+
+Period: All time
+------------------------------------------
+Transactions     : 21
+Total income     :    $8,775.00
+Total expenses   :    $3,798.10
+Net balance      :    $4,976.90
+Average expense  :      $253.21
+Largest expense  :      $950.00  (Monthly rent, #2)
+------------------------------------------
+
+Expenses by category (LINQ GroupBy):
+  Housing          3 item(s)    $2,850.00   75.0%
+  Groceries        4 item(s)      $447.85   11.8%
+  Utilities        2 item(s)      $170.00    4.5%
+  Entertainment    2 item(s)      $135.25    3.6%
+  Transportation   2 item(s)      $120.00    3.2%
+  Other            1 item(s)       $40.00    1.1%
+  Healthcare       1 item(s)       $35.00    0.9%
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 9
+
+
+==========================================
+ REPORTS
+==========================================
+ 1. Text spending chart for a month
+ 2. Export monthly summary to CSV
+ 3. Totals by month
+ 4. Compare LINQ vs loop results
+ 0. Back
+Select an option: 1
+
+Months with data: 2026-12, 2026-11, 2026-10
+Month (yyyy-MM) [2026-12]: 2026-11
+
+Spending by category - 2026-11
+
+Housing        ######################################  |    $950.00
+Groceries      ######### |                                  $237.40
+Utilities      ####### |                                    $170.00
+Entertainment  ##### |                                      $135.25
+Transportation ##### |                                      $120.00
+Other          ##                                            $40.00
+Healthcare     #                                             $35.00
+Legend: # spent   | budget limit   ! over budget
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 9
+
+
+==========================================
+ REPORTS
+==========================================
+ 1. Text spending chart for a month
+ 2. Export monthly summary to CSV
+ 3. Totals by month
+ 4. Compare LINQ vs loop results
+ 0. Back
+Select an option: 2
+
+Months with data: 2026-12, 2026-11, 2026-10
+Month (yyyy-MM) [2026-12]: 2026-11
+Exported to /tmp/demo/exports/summary-2026-11.csv
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 9
+
+
+==========================================
+ REPORTS
+==========================================
+ 1. Text spending chart for a month
+ 2. Export monthly summary to CSV
+ 3. Totals by month
+ 4. Compare LINQ vs loop results
+ 0. Back
+Select an option: 3
+
+Month          Income     Expenses          Net
+-----------------------------------------------
+2026-10     $2,800.00    $1,160.45    $1,639.55
+2026-11     $3,175.00    $1,687.65    $1,487.35
+2026-12     $2,800.00      $950.00    $1,850.00
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 9
+
+
+==========================================
+ REPORTS
+==========================================
+ 1. Text spending chart for a month
+ 2. Export monthly summary to CSV
+ 3. Totals by month
+ 4. Compare LINQ vs loop results
+ 0. Back
+Select an option: 4
+
+Expenses grouped by category: LINQ GroupBy vs foreach + Dictionary
+
+Category               LINQ         Loop  Match
+------------------------------------------------
+Housing           $2,850.00    $2,850.00  yes
+Groceries           $447.85      $447.85  yes
+Utilities           $170.00      $170.00  yes
+Entertainment       $135.25      $135.25  yes
+Transportation      $120.00      $120.00  yes
+Other                $40.00       $40.00  yes
+Healthcare           $35.00       $35.00  yes
+------------------------------------------------
+Total             $3,798.10    $3,798.10  yes
+
+Same categories, counts, totals and order: YES
+LINQ: 5 chained lines, declarative. Loop: ~25 lines with manual dictionary bookkeeping and sorting.
+
+Press Enter to continue...
+
+==========================================
+ PERSONAL FINANCE MANAGER
+==========================================
+21 transactions | 5 budgets | * unsaved changes
+------------------------------------------
+ 1. Add transaction
+ 2. List transactions (sorted)
+ 3. Search / filter transactions
+ 4. Edit transaction
+ 5. Delete transaction
+ 6. Undo last delete
+ 7. Budgets (set / view vs actual)
+ 8. Financial summary
+ 9. Reports (chart, CSV export, LINQ vs loop)
+ S. Save
+ 0. Save and exit
+ X. Exit without saving
+------------------------------------------
+Select an option: 0
+
+Data saved to /tmp/demo/Data/finance-data.json
+Goodbye!
