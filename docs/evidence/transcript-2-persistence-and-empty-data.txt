@@ -1,0 +1,94 @@
+############################################################
+# CASE A - data file does not exist (first run)
+############################################################
+Personal Finance Manager - all records are synthetic sample data.
+No data file found at /tmp/pers/missing.json.
+Starting with 20 synthetic sample transactions and 5 budgets.
+############################################################
+# CASE B - data file is empty
+############################################################
+Personal Finance Manager - all records are synthetic sample data.
+Warning: Data file is empty.
+Starting with 20 synthetic sample transactions and 5 budgets.
+############################################################
+# CASE C - data file is malformed JSON
+############################################################
+File contents: { "Transactions": [ { "TransactionId": 1, "Amount": 
+Personal Finance Manager - all records are synthetic sample data.
+Warning: Data file is malformed (Expected depth to be zero at the end of the JSON payload). A copy was kept at /tmp/pers/corrupt.corrupt-20261206-161727.json.
+Starting with 20 synthetic sample transactions and 5 budgets.
+Files in folder afterwards:
+corrupt.corrupt-<timestamp>.json
+corrupt.json
+empty.json
+############################################################
+# CASE D - valid JSON but one record breaks a rule (negative amount) and one duplicates an ID
+############################################################
+Personal Finance Manager - all records are synthetic sample data.
+Loaded data from /tmp/pers/partial.json. (1 transactions, 0 budgets)
+Warning: 3 invalid or duplicate record(s) in the file were skipped.
+1 transactions | 0 budgets
+ LIST TRANSACTIONS
+Sort by: 1) Date (oldest first)  2) Date (newest first)  3) Amount (low-high)  4) Amount (high-low)
+Choice [1]: 1
+  ID | Date       | Type    | Category       |       Amount | Description
+   1 | 2026-11-01 | Income  | Salary         |    $2,800.00 | Monthly salary
+(1 transaction)
+Press Enter to continue...
+1 transactions | 0 budgets
+Exited without saving.
+############################################################
+# CASE E - empty dataset (valid file with no records): list, summary, edit, budgets
+############################################################
+Personal Finance Manager - all records are synthetic sample data.
+Loaded data from /tmp/pers/none.json. (0 transactions, 0 budgets)
+0 transactions | 0 budgets
+Select an option: 2
+ LIST TRANSACTIONS
+Sort by: 1) Date (oldest first)  2) Date (newest first)  3) Amount (low-high)  4) Amount (high-low)
+Choice [1]: 
+No transactions to display.
+Press Enter to continue...
+0 transactions | 0 budgets
+Select an option: 8
+ FINANCIAL SUMMARY
+There are no transactions yet. Use option 1 to add one.
+Press Enter to continue...
+0 transactions | 0 budgets
+Select an option: 4
+ EDIT TRANSACTION
+There are no transactions yet. Use option 1 to add one.
+Press Enter to continue...
+0 transactions | 0 budgets
+Select an option: 7
+ BUDGETS
+Select an option: 1
+Month (yyyy-MM) [2026-12]: 
+Budget vs actual for 2026-12
+No budgets set yet. Use 'Set / update a category budget'.
+Press Enter to continue...
+0 transactions | 0 budgets
+Select an option: 9
+ REPORTS
+Select an option: 4
+Expenses grouped by category: LINQ GroupBy vs foreach + Dictionary
+Category               LINQ         Loop  Match
+Total                 $0.00        $0.00  yes
+Same categories, counts, totals and order: YES
+LINQ: 5 chained lines, declarative. Loop: ~25 lines with manual dictionary bookkeeping and sorting.
+Press Enter to continue...
+0 transactions | 0 budgets
+Select an option: X
+Exited without saving.
+############################################################
+# CASE F - save, quit, restart: data round trip
+############################################################
+Starting with 20 synthetic sample transactions and 5 budgets.
+20 transactions | 5 budgets | * unsaved changes
+Transaction added:
+  21 | 2026-12-05 | Expense | Utilities      |       $89.99 | Water bill
+21 transactions | 5 budgets | * unsaved changes
+Data saved to /tmp/pers/round.json
+Loaded data from /tmp/pers/round.json. (21 transactions, 5 budgets)
+  21 | 2026-12-05 | Expense | Utilities      |       $89.99 | Water bill
+Matches: 1 | Income $0.00 | Expenses $89.99 | Net -$89.99

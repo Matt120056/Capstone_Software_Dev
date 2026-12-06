@@ -1,0 +1,96 @@
+PASS T01 [Typical] Add a valid expense
+       expected: Accepted; count=21; total expenses 3890.95
+       actual  : Accepted; count=21; total expenses 3890.95
+PASS T02 [Typical] Add a valid income; category case is normalised
+       expected: Accepted; stored category=Salary
+       actual  : Accepted; stored category=Salary
+PASS T03 [Typical] Income, expenses and net balance for Nov 2026 (LINQ Where+Sum)
+       expected: income=3050.00 expenses=1735.00 net=1315.00 avg=144.58 largest=#2
+       actual  : income=3050.00 expenses=1735.00 net=1315.00 avg=144.58 largest=#2
+PASS T04 [Typical] Group Nov expenses by category (LINQ GroupBy/Select)
+       expected: Housing=950.00, Groceries=300.00, Utilities=170.00, Entertainment=120.00, Transportation=120.00, Other=40.00, Healthcare=35.00
+       actual  : Housing=950.00, Groceries=300.00, Utilities=170.00, Entertainment=120.00, Transportation=120.00, Other=40.00, Healthcare=35.00
+PASS T05 [Typical] Combined filter: category + type + date range
+       expected: IDs 3,8,12
+       actual  : IDs 3,8,12
+PASS T06 [Typical] Sort by amount descending and by date descending (LINQ OrderByDescending)
+       expected: amount top3=1,16,19; date top3=20,19,15
+       actual  : amount top3=1,16,19; date top3=20,19,15
+PASS T07 [Typical] Edit an existing transaction
+       expected: amount=60.25 desc=Movie + snacks; Nov Entertainment=135.25
+       actual  : amount=60.25 desc=Movie + snacks; Nov Entertainment=135.25
+PASS T08 [Typical] Delete then undo (Stack, LIFO)
+       expected: after deletes=18; undo1=#9; undo2=#14; count=20; undo3=none
+       actual  : after deletes=18; undo1=#9; undo2=#14; count=20; undo3=none
+PASS T09 [Typical] Budget vs actual with over-budget alert (Nov 2026)
+       expected: alerts=Groceries(300.00/250.00 120.0%); near=Entertainment,Housing
+       actual  : alerts=Groceries(300.00/250.00 120.0%); near=Entertainment,Housing
+PASS T10 [Typical] LINQ GroupBy result equals loop-based implementation
+       expected: LINQ==loop: True; totals 3845.45 vs 3845.45
+       actual  : LINQ==loop: True; totals 3845.45 vs 3845.45
+PASS T11 [Invalid] Reject zero and negative amounts (BR1)
+       expected: 0 -> Rejected BR1; -25 -> Rejected BR1; count=20
+       actual  : 0 -> Rejected BR1; -25 -> Rejected BR1; count=20
+PASS T12 [Invalid] Reject unsupported category and category/type mismatch (BR4)
+       expected: Gambling -> Rejected BR4; Salary/Expense -> Rejected BR4; Groceries/Income -> Rejected BR4
+       actual  : Gambling -> Rejected BR4; Salary/Expense -> Rejected BR4; Groceries/Income -> Rejected BR4
+PASS T13 [Invalid] Reject impossible / badly formatted / future dates (BR3)
+       expected: 2026-02-30 -> Rejected (format); 11/05/2026 -> Rejected (format); tomorrow -> Rejected BR3
+       actual  : 2026-02-30 -> Rejected (format); 11/05/2026 -> Rejected (format); tomorrow -> Rejected BR3
+PASS T14 [Invalid] Reject numeric/unknown type input and blank description
+       expected: "1" -> Rejected (format); "Refund" -> Rejected (format); blank desc -> Rejected BR5
+       actual  : "1" -> Rejected (format); "Refund" -> Rejected (format); blank desc -> Rejected BR5
+PASS T15 [Invalid] Invalid edit is rolled back (type changed to Income but category left as Groceries)
+       expected: Rejected BR4; #3 still Expense/Groceries/125.00
+       actual  : Rejected BR4; #3 still Expense/Groceries/125.00
+PASS T16 [Invalid] Reject invalid budgets (BR6)
+       expected: Salary -> Rejected BR6; 0 -> Rejected BR6; -10 -> Rejected BR6; Groceries still 250.00
+       actual  : Salary -> Rejected BR6; 0 -> Rejected BR6; -10 -> Rejected BR6; Groceries still 250.00
+PASS T17 [Boundary] Amount limits (BR1)
+       expected: 0.01 -> Accepted; 1000000.00 -> Accepted; 1000000.01 -> Rejected BR1; 10.005 -> Rejected BR1
+       actual  : 0.01 -> Accepted; 1000000.00 -> Accepted; 1000000.01 -> Rejected BR1; 10.005 -> Rejected BR1
+PASS T18 [Boundary] Date limits (BR3)
+       expected: 2000-01-01 -> Accepted; 1999-12-31 -> Rejected BR3; today -> Accepted; 2028-02-29 -> Rejected BR3
+       actual  : 2000-01-01 -> Accepted; 1999-12-31 -> Rejected BR3; today -> Accepted; 2028-02-29 -> Rejected BR3
+PASS T19 [Boundary] Description length 100 vs 101 characters (BR5)
+       expected: 100 chars -> Accepted; 101 chars -> Rejected BR5
+       actual  : 100 chars -> Accepted; 101 chars -> Rejected BR5
+PASS T20 [Boundary] Spending exactly at the budget limit is not an alert; one cent over is (BR7)
+       expected: at limit: Near limit, over=False; +0.01: OVER BUDGET, over=True
+       actual  : at limit: Near limit, over=False; +0.01: OVER BUDGET, over=True
+PASS T21 [Boundary] Only same-month expenses count toward a budget (BR7)
+       expected: Nov Groceries spent=300.00 (unchanged); Oct Groceries spent=710.45
+       actual  : Nov Groceries spent=300.00 (unchanged); Oct Groceries spent=710.45
+PASS T22 [Duplicate] Reject duplicate transaction ID on add (BR2)
+       expected: Rejected BR2; count=20; #3 description=Weekly groceries
+       actual  : Rejected BR2; count=20; #3 description=Weekly groceries
+PASS T23 [Duplicate] Duplicate IDs inside a loaded file are skipped, not merged
+       expected: loaded=1; skipped=2
+       actual  : loaded=1; skipped=2
+PASS T24 [Empty] All queries behave on an empty dataset
+       expected: income=0.00 expenses=0.00 net=0.00 avg=0.00 largest=none; groups=0; search=0; months=0; nextId=1; Groceries spent=0.00; delete=False; undo=none
+       actual  : income=0.00 expenses=0.00 net=0.00 avg=0.00 largest=none; groups=0; search=0; months=0; nextId=1; Groceries spent=0.00; delete=False; undo=none
+PASS T25 [Empty] Search with no matches returns an empty list
+       expected: matches=0
+       actual  : matches=0
+PASS T26 [Persistence] Save / reload round trip keeps every field
+       expected: status=Loaded; transactions=20; budgets=6; identical=True
+       actual  : status=Loaded; transactions=20; budgets=6; identical=True
+PASS T27 [Persistence] Missing file is handled without an exception
+       expected: status=Missing; transactions=0
+       actual  : status=Missing; transactions=0
+PASS T28 [Persistence] Empty / whitespace file is handled
+       expected: status=Empty; transactions=0
+       actual  : status=Empty; transactions=0
+PASS T29 [Persistence] Malformed JSON is reported and backed up, original left intact
+       expected: status=Corrupt; backup exists=True; original unchanged=True
+       actual  : status=Corrupt; backup exists=True; original unchanged=True
+PASS T30 [Persistence] Valid JSON with a rule-breaking record: good records load, bad one skipped
+       expected: status=Loaded; loaded=1; skipped=1
+       actual  : status=Loaded; loaded=1; skipped=1
+PASS T31 [Typical] Monthly CSV export (stretch goal) with formula-injection guard
+       expected: header ok=True; Groceries row=Groceries,3,300.00,250.00,-50.00,OVER BUDGET; guarded='=SUM(A1)
+       actual  : header ok=True; Groceries row=Groceries,3,300.00,250.00,-50.00,OVER BUDGET; guarded='=SUM(A1)
+
+31/31 tests passed.
+Markdown results written to /tmp/matrix.md

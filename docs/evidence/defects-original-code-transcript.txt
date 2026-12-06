@@ -1,0 +1,43 @@
+Reproduction of defects D-01 to D-05 on the Check-in 1 code (commit 7ee8062, 2026-12-06)
+Command: dotnet run (input piped from a file). Menu lines removed for brevity.
+
+INPUT 1 (Add): ID 5, date 2026-11-20, type "1", category Groceries, amount -5, description Test
+INPUT 2 (Add): ID 5 (duplicate), date "03/04/2026", type Income, category "Pizza", amount 0, description dup
+INPUT 3: View transactions
+INPUT 4: Budget "groceries" = 100, then budget "Groceries" = 200
+INPUT 5: Save and exit
+
+---------------- OUTPUT ----------------
+Select an option: ADD TRANSACTION
+Transaction ID: Date (yyyy-MM-dd): Type (Income/Expense): Category: Amount: Description: Transaction added.
+Select an option: ADD TRANSACTION
+Transaction ID: Date (yyyy-MM-dd): Type (Income/Expense): Category: Amount: Description: Transaction added.
+Select an option: 5 | 11/20/2026 | Expense | Groceries | (¤5.00) | Test
+5 | 03/04/2026 | Income | Pizza | ¤0.00 | dup
+Select an option: Enter budget category: Enter monthly budget: Budget updated.
+groceries: (¤5.00) / ¤100.00
+Select an option: Enter budget category: Enter monthly budget: Budget updated.
+groceries: (¤5.00) / ¤100.00
+Groceries: (¤5.00) / ¤200.00
+Select an option: Data saved successfully.
+Thank you for using Personal Finance Manager.
+
+---------------- SAVED JSON ----------------
+{
+  "Transactions": [
+    { "TransactionId": 5, "Date": "2026-11-20T00:00:00", "Type": 1, "Category": "Groceries", "Amount": -5, "Description": "Test" },
+    { "TransactionId": 5, "Date": "2026-03-04T00:00:00", "Type": 0, "Category": "Pizza", "Amount": 0, "Description": "dup" }
+  ],
+  "Budgets": {
+    "groceries": { "Category": "groceries", "MonthlyLimit": 100 },
+    "Groceries": { "Category": "Groceries", "MonthlyLimit": 200 }
+  }
+}
+
+Observations:
+ - Only the 2 typed transactions exist: the 15 records in SeedData.cs were never loaded (D-01).
+ - Negative amount, zero amount, duplicate ID 5 and category "Pizza" were all accepted and saved (D-02).
+ - Type "1" was accepted and stored as Expense (D-03).
+ - "03/04/2026" was accepted and stored as 2026-03-04 - meaning depends on PC regional settings (D-04).
+ - Two separate budgets exist for groceries/Groceries (D-05).
+ - Currency printed as "¤" instead of "$" on a machine without a regional culture (D-06).

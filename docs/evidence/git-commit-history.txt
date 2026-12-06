@@ -1,0 +1,14 @@
+2026-11-16 | Matthew Pheaton | Initial commit
+2026-11-16 | Matt Pheaton | Added Progress 1 file
+2026-11-16 | Matt Pheaton | Added Progress 1 file
+2026-11-16 | Matt Pheaton | Added The Base Program Files
+2026-11-16 | Matt Pheaton | Added the README
+2026-11-16 | Matt Pheaton | Created dotnet build
+2026-11-16 | Matthew Pheaton | Delete Personal_Finance_Manger directory
+2026-11-16 | Matthew Pheaton | Add ERD section to README
+2026-11-16 | Matthew Pheaton | Remove erDiagram for transactions and budgets
+2026-11-16 | Matt Pheaton | Update progress report
+2026-11-17 | Matt Pheaton | Added extra TODO comments for team members
+2026-11-17 | Matt Pheaton | Made random change
+2026-12-06 | LizBusy | Update Program.cs
+2026-12-06 | LizBusy | Update TransactionType.cs
